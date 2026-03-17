@@ -1,7 +1,6 @@
 {
   "name": "volunteerconnect",
   "version": "1.0.0",
-  "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -11,10 +10,11 @@
     "next": "latest",
     "react": "latest",
     "react-dom": "latest",
-    "typescript": "latest"
+    "tailwindcss": "latest"
   },
   "devDependencies": {
+    "typescript": "latest",
     "@types/react": "latest",
-    "@types/react-dom": "latest"
+    "@types/node": "latest"
   }
 }
