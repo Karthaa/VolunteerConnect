@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,700&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -12,7 +12,8 @@ html {
 }
 
 body {
-  @apply bg-dark-900 text-white;
+  background-color: #F9FAFB;
+  color: #111827;
   font-family: 'Inter', system-ui, sans-serif;
 }
 
@@ -23,8 +24,14 @@ body {
   .glass-strong {
     @apply bg-white/10 backdrop-blur-xl border border-white/20;
   }
+  .glass-light {
+    @apply bg-white/70 backdrop-blur-md border border-gray-200/60;
+  }
   .gradient-text {
     @apply bg-gradient-to-r from-green-400 to-emerald-300 bg-clip-text text-transparent;
+  }
+  .indigo-gradient-text {
+    @apply bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent;
   }
   .gradient-border {
     background: linear-gradient(135deg, rgba(34,197,94,0.3), rgba(16,185,129,0.1));
@@ -40,5 +47,48 @@ body {
   }
   .scrollbar-hide::-webkit-scrollbar {
     display: none;
+  }
+  .font-serif {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(79,70,229,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(79,70,229,0.06) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+  .radial-fade {
+    background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(249,250,251,0) 0%, #F9FAFB 70%);
+  }
+  .glow-border-card {
+    position: relative;
+    border-radius: 1rem;
+    overflow: hidden;
+  }
+  .glow-border-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: conic-gradient(from var(--angle, 0deg), transparent 30%, #4F46E5 50%, transparent 70%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .glow-border-card:hover::before {
+    opacity: 1;
+    animation: conicRotate 3s linear infinite;
+  }
+  @keyframes conicRotate {
+    to { --angle: 360deg; }
+  }
+  @property --angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
   }
 }
