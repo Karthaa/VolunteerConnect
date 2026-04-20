@@ -24,3 +24,10 @@ Thumbs.db
 # Vercel
 .vercel
 tsconfig.tsbuildinfo
+
+# Prisma generated client (auto-generated on deploy)
+/src/generated/prisma
+
+# SQLite database (use separate DB per environment)
+prisma/*.db
+prisma/*.db-journal

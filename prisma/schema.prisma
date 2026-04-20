@@ -1,0 +1,104 @@
+// VolunteerConnect – Prisma schema (SQLite for local / Postgres for production)
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+// ─── Enums (SQLite has no native enum, stored as String) ──────────────────
+
+// Role: VOLUNTEER | COORDINATOR | ADMIN
+// EventStatus: UPCOMING | ONGOING | COMPLETED | CANCELLED
+// RegistrationStatus: PENDING | ACCEPTED | REJECTED | ATTENDED | COMPLETED
+
+// ─── Models ───────────────────────────────────────────────────────────────
+
+model User {
+  id         String   @id @default(cuid())
+  name       String
+  email      String   @unique
+  password   String
+  role       String   @default("VOLUNTEER") // VOLUNTEER | COORDINATOR | ADMIN
+  skills     String   @default("[]") // JSON array of skill strings
+  bio        String   @default("")
+  location   String   @default("")
+  phone      String   @default("")
+  aadhaarId  String   @default("") // simulated Aadhaar/DigiLocker
+  verified   Boolean  @default(false)
+  trustScore Int      @default(50)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  events       EventRegistration[]
+  qrCodes      QRCode[]
+  certificates Certificate[]
+  hostedEvents Event[]             @relation("coordinator")
+}
+
+model Event {
+  id               String   @id @default(cuid())
+  title            String
+  description      String
+  category         String
+  date             DateTime
+  time             String   @default("09:00")
+  location         String
+  remote           Boolean  @default(false)
+  requiredSkills   String   @default("[]") // JSON array
+  volunteersNeeded Int      @default(10)
+  coordinatorId    String
+  coordinator      User     @relation("coordinator", fields: [coordinatorId], references: [id])
+  status           String   @default("UPCOMING") // UPCOMING | ONGOING | COMPLETED | CANCELLED
+  tags             String   @default("[]") // JSON array
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  registrations EventRegistration[]
+  qrCodes       QRCode[]
+  certificates  Certificate[]
+}
+
+model EventRegistration {
+  id         String   @id @default(cuid())
+  userId     String
+  eventId    String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  event      Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  matchScore Float    @default(0)
+  status     String   @default("PENDING") // PENDING | ACCEPTED | REJECTED | ATTENDED | COMPLETED
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([userId, eventId])
+}
+
+model QRCode {
+  id        String    @id @default(cuid())
+  userId    String
+  eventId   String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  event     Event     @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  code      String    @unique
+  scannedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  @@unique([userId, eventId])
+}
+
+model Certificate {
+  id        String   @id @default(cuid())
+  userId    String
+  eventId   String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  event     Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  hours     Int      @default(4)
+  hash      String   @unique // SHA-256 verification hash
+  approved  Boolean  @default(false)
+  issuedAt  DateTime @default(now())
+
+  @@unique([userId, eventId])
+}
