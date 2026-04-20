@@ -39,8 +39,7 @@ export default function NgoDashboard() {
       fetch('/api/events?status=all', { headers: { Authorization: `Bearer ${token}` } }).then((r) => r.json()),
     ]).then(([me, evts]) => {
       setProfile(me);
-      // Only show coordinator's own events
-      const own = Array.isArray(evts) ? evts.filter(() => true) : [];
+      const own = Array.isArray(evts) ? evts : [];
       setEvents(own.slice(0, 20));
       setLoading(false);
     }).catch(() => setLoading(false));

@@ -35,10 +35,11 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       continue;
     }
 
-    // Generate deterministic hash (simulates blockchain anchor)
+    // Generate certificate hash with random nonce for uniqueness
+    const nonce = crypto.randomBytes(8).toString('hex');
     const hash = crypto
       .createHash('sha256')
-      .update(`${reg.userId}:${eventId}:${event.title}:${payload.userId}:${hours}`)
+      .update(`${reg.userId}:${eventId}:${event.title}:${payload.userId}:${hours}:${nonce}`)
       .digest('hex');
 
     const cert = await prisma.certificate.create({

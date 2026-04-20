@@ -33,36 +33,14 @@ export default function Dashboard() {
     const token = localStorage.getItem('vc_token');
     if (!token) { router.push('/login'); return; }
 
-    // Fetch profile + events from API
-    fetch('/api/auth/me', { headers: { Authorization: `Bearer ${token}` } })
-      .then((r) => r.json())
-      .then((me) => {
-        setProfile(me);
-        // Also fetch events to find registrations (client-side approach)
-        return fetch('/api/events?status=all').then((r) => r.json()).then((evts) => {
-          if (Array.isArray(evts)) {
-            // For each event, check if user is registered by fetching event detail
-            // But that's N+1. For demo we'll show events with user's auth token
-            const eventFetches = evts.slice(0, 10).map((e: { id: string }) =>
-              fetch(`/api/events/${e.id}`, { headers: { Authorization: `Bearer ${token}` } }).then((r) => r.json())
-            );
-            Promise.all(eventFetches).then((details) => {
-              const regs: Registration[] = details
-                .filter((d) => d.userRegistration)
-                .map((d) => ({
-                  id: d.id,
-                  matchScore: 0,
-                  status: d.userRegistration.status,
-                  createdAt: d.userRegistration.createdAt,
-                  event: { id: d.id, title: d.title, category: d.category, date: d.date, location: d.location, remote: d.remote },
-                }));
-              setRegistrations(regs);
-              setLoading(false);
-            });
-          } else { setLoading(false); }
-        });
-      })
-      .catch(() => setLoading(false));
+    Promise.all([
+      fetch('/api/auth/me', { headers: { Authorization: `Bearer ${token}` } }).then((r) => r.json()),
+      fetch('/api/users/registrations', { headers: { Authorization: `Bearer ${token}` } }).then((r) => r.json()),
+    ]).then(([me, regs]) => {
+      setProfile(me);
+      setRegistrations(Array.isArray(regs) ? regs : []);
+      setLoading(false);
+    }).catch(() => setLoading(false));
   }, [router]);
 
   const attended = registrations.filter((r) => r.status === 'ATTENDED' || r.status === 'COMPLETED').length;

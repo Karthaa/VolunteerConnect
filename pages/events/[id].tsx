@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
@@ -37,7 +37,7 @@ export default function EventDetail() {
   const [message, setMessage] = useState('');
   const [qrDataUrl, setQrDataUrl] = useState('');
 
-  const fetchEvent = async () => {
+  const fetchEvent = useCallback(async () => {
     if (!id) return;
     const token = typeof window !== 'undefined' ? localStorage.getItem('vc_token') : null;
     const res = await fetch(`/api/events/${id}`, {
@@ -45,9 +45,9 @@ export default function EventDetail() {
     });
     if (res.ok) { const data = await res.json(); setEvent(data); }
     setLoading(false);
-  };
+  }, [id]);
 
-  useEffect(() => { fetchEvent(); }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { fetchEvent(); }, [fetchEvent]);
 
   useEffect(() => {
     if (event?.userQRCode) {

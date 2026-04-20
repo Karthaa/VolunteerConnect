@@ -39,12 +39,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       data: { userId: payload.userId, eventId, matchScore, status: 'PENDING' },
     });
 
-    // Generate unique QR code
-    const qrCode = crypto
-      .createHash('sha256')
-      .update(`${payload.userId}:${eventId}:${Date.now()}`)
-      .digest('hex')
-      .slice(0, 32);
+    // Generate cryptographically random QR code
+    const qrCode = crypto.randomBytes(16).toString('hex');
 
     await prisma.qRCode.create({ data: { userId: payload.userId, eventId, code: qrCode } });
 
