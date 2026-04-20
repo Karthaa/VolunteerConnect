@@ -6,6 +6,9 @@
     "build": "next build",
     "start": "next start"
   },
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "dependencies": {
     "@headlessui/react": "2.2.9",
     "clsx": "2.1.1",
