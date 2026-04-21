@@ -28,8 +28,6 @@ tsconfig.tsbuildinfo
 # Prisma generated client (auto-generated on deploy)
 /src/generated/prisma
 
-# SQLite database (use separate DB per environment)
-prisma/*.db
+# SQLite journals only (keep the seeded dev.db for Vercel bundling)
 prisma/*.db-journal
-*.db
 *.db-journal

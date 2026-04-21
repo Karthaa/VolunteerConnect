@@ -11,42 +11,45 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   const payload = requireRole(req, res, 'COORDINATOR');
   if (!payload) return;
 
-  const event = await prisma.event.findUnique({ where: { id: eventId } });
-  if (!event) return res.status(404).json({ error: 'Event not found' });
-  if (event.coordinatorId !== payload.userId && payload.role !== 'ADMIN') {
-    return res.status(403).json({ error: 'Forbidden' });
-  }
+  try {
+    const event = await prisma.event.findUnique({ where: { id: eventId } });
+    if (!event) return res.status(404).json({ error: 'Event not found' });
+    if (event.coordinatorId !== payload.userId && payload.role !== 'ADMIN') {
+      return res.status(403).json({ error: 'Forbidden' });
+    }
 
-  // Get all volunteers (not yet registered)
-  const registered = await prisma.eventRegistration.findMany({
-    where: { eventId },
-    select: { userId: true, matchScore: true, status: true, user: { select: { name: true, email: true, skills: true, location: true, trustScore: true } } },
-  });
-
-  // Re-compute scores live (for demonstration)
-  const requiredSkills: string[] = JSON.parse(event.requiredSkills || '[]');
-  const volunteers = registered.map((r) => {
-    const skills: string[] = JSON.parse(r.user.skills || '[]');
-    const score = computeMatchScore({
-      volunteerSkills: skills,
-      requiredSkills,
-      volunteerLocation: r.user.location,
-      eventLocation: event.location,
-      eventRemote: event.remote,
-      volunteerTrustScore: r.user.trustScore,
+    const registered = await prisma.eventRegistration.findMany({
+      where: { eventId },
+      select: { userId: true, matchScore: true, status: true, user: { select: { name: true, email: true, skills: true, location: true, trustScore: true } } },
     });
-    return {
-      userId: r.userId,
-      name: r.user.name,
-      email: r.user.email,
-      skills,
-      location: r.user.location,
-      trustScore: r.user.trustScore,
-      matchScore: score,
-      registrationStatus: r.status,
-    };
-  });
 
-  volunteers.sort((a, b) => b.matchScore - a.matchScore);
-  return res.status(200).json(volunteers);
+    const requiredSkills: string[] = JSON.parse(event.requiredSkills || '[]');
+    const volunteers = registered.map((r) => {
+      const skills: string[] = JSON.parse(r.user.skills || '[]');
+      const score = computeMatchScore({
+        volunteerSkills: skills,
+        requiredSkills,
+        volunteerLocation: r.user.location,
+        eventLocation: event.location,
+        eventRemote: event.remote,
+        volunteerTrustScore: r.user.trustScore,
+      });
+      return {
+        userId: r.userId,
+        name: r.user.name,
+        email: r.user.email,
+        skills,
+        location: r.user.location,
+        trustScore: r.user.trustScore,
+        matchScore: score,
+        registrationStatus: r.status,
+      };
+    });
+
+    volunteers.sort((a, b) => b.matchScore - a.matchScore);
+    return res.status(200).json(volunteers);
+  } catch (err) {
+    console.error('[events/matches] error:', err);
+    return res.status(500).json({ error: 'Server error. Please try again.' });
+  }
 }

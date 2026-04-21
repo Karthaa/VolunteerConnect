@@ -3,19 +3,18 @@ import prisma from '../../../src/lib/prisma';
 import { requireAuth } from '../../../src/lib/auth';
 
 // POST /api/volunteers/verify — submit Aadhaar/DigiLocker ID (simulated)
-// GET  /api/volunteers/[id] — get a volunteer's public profile
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
-  if (req.method === 'POST') {
-    // Identity verification (simulated Aadhaar integration)
-    const payload = requireAuth(req, res);
-    if (!payload) return;
+  if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
-    const { aadhaarId } = req.body;
-    if (!aadhaarId || typeof aadhaarId !== 'string' || !/^\d{12}$/.test(aadhaarId.replace(/\s/g, ''))) {
-      return res.status(400).json({ error: 'Valid 12-digit Aadhaar number is required' });
-    }
+  const payload = requireAuth(req, res);
+  if (!payload) return;
 
-    // Simulate Aadhaar verification (in production: call DigiLocker API)
+  const { aadhaarId } = req.body;
+  if (!aadhaarId || typeof aadhaarId !== 'string' || !/^\d{12}$/.test(aadhaarId.replace(/\s/g, ''))) {
+    return res.status(400).json({ error: 'Valid 12-digit Aadhaar number is required' });
+  }
+
+  try {
     const cleaned = aadhaarId.replace(/\s/g, '');
     const user = await prisma.user.update({
       where: { id: payload.userId },
@@ -24,7 +23,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     });
 
     return res.status(200).json({ success: true, user, message: 'Identity verified successfully' });
+  } catch (err) {
+    console.error('[volunteers/verify] error:', err);
+    return res.status(500).json({ error: 'Server error. Please try again.' });
   }
-
-  return res.status(405).json({ error: 'Method not allowed' });
 }

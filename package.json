@@ -6,8 +6,9 @@
     "build": "next build",
     "start": "next start",
     "postinstall": "prisma generate",
-    "db:seed": "npx tsx prisma/seed.ts",
-    "db:migrate": "npx prisma migrate dev"
+    "db:setup": "DATABASE_URL=file:./prisma/dev.db npx prisma migrate deploy && DATABASE_URL=file:./prisma/dev.db npx tsx prisma/seed.ts",
+    "db:seed": "DATABASE_URL=file:./prisma/dev.db npx tsx prisma/seed.ts",
+    "db:migrate": "DATABASE_URL=file:./prisma/dev.db npx prisma migrate dev"
   },
   "engines": {
     "node": ">=20.0.0"

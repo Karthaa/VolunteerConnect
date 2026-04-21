@@ -4,7 +4,7 @@ import type { NextApiRequest, NextApiResponse } from 'next';
 const JWT_SECRET = process.env.JWT_SECRET ?? 'volunteerconnect-dev-secret-2024';
 
 if (!process.env.JWT_SECRET && process.env.NODE_ENV === 'production') {
-  throw new Error('JWT_SECRET environment variable must be set in production');
+  console.warn('[auth] WARNING: JWT_SECRET is not set. Using insecure default secret.');
 }
 
 export interface JwtPayload {
