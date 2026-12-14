@@ -1,34 +1,40 @@
 "use client";
-import Link from "next/link";
 import { useMemo, useState } from "react";
-import { demoOpportunities } from "@/lib/demo-data";
-import { recommend } from "@/lib/match";
+import { scoreOpportunity } from "@/lib/match";
+import { PROGRAMMES, programmeAsOpportunity } from "@/content/programmes";
 import { categoryShort } from "@/lib/constants";
 import { IconCheck, IconPin } from "@/components/icons";
 
-const CAUSES = ["education", "environment", "digital_literacy", "health", "animal_welfare", "women_child_welfare"] as const;
-const SKILLS = ["Teaching", "Data entry", "Hindi", "Malayalam", "Gardening", "Photography"];
+const CAUSES = ["education", "community_development", "animal_welfare", "disaster_relief"] as const;
+const SKILLS = ["Teaching", "Translation", "Malayalam", "Design", "First aid", "Animal care"];
 const CITIES = [
   { city: "Kochi", state: "Kerala" },
+  { city: "Thiruvananthapuram", state: "Kerala" },
   { city: "Chennai", state: "Tamil Nadu" },
-  { city: "Pune", state: "Maharashtra" },
-  { city: "Jaipur", state: "Rajasthan" },
-  { city: "Thrissur", state: "Kerala" },
+  { city: "Delhi", state: "Delhi" },
+  { city: "Mumbai", state: "Maharashtra" },
+  { city: "Hyderabad", state: "Telangana" },
 ];
 
 /**
- * The real matching function, run in the browser against the sample listings,
- * so a visitor can see how recommendations are made before signing up.
+ * The platform's real matching function, run in the browser over established
+ * public programmes, so a visitor sees how recommendations work and gets a
+ * genuine place to start.
  */
-export function HeroMatcher({ demo }: { demo: boolean }) {
+export function HeroMatcher() {
   const [causes, setCauses] = useState<string[]>(["education"]);
   const [skills, setSkills] = useState<string[]>(["Teaching"]);
   const [place, setPlace] = useState(0);
   const [remote, setRemote] = useState(true);
 
   const results = useMemo(() => {
-    const p = CITIES[place]!;
-    return recommend({ causes, skills, city: p.city, state: p.state, remote_ok: remote }, demoOpportunities, 3);
+    const near = CITIES[place]!;
+    const profile = { causes, skills, city: near.city, state: near.state, remote_ok: remote };
+    return PROGRAMMES
+      .map((p) => ({ p, r: scoreOpportunity(profile, programmeAsOpportunity(p, near)) }))
+      .filter((x) => x.r.score > 0)
+      .sort((a, b) => b.r.score - a.r.score)
+      .slice(0, 3);
   }, [causes, skills, place, remote]);
 
   const toggle = (list: string[], set: (v: string[]) => void, v: string) =>
@@ -38,7 +44,7 @@ export function HeroMatcher({ demo }: { demo: boolean }) {
     <section aria-label="Try the matching" className="relative rounded-3xl bg-white p-5 text-ink shadow-[0_30px_80px_-30px_rgb(11_14_31/0.55)] sm:p-6">
       <div className="flex items-center justify-between gap-3">
         <p className="font-display text-lg font-bold">Find your match</p>
-        <span className="rounded-full bg-coral-50 px-2.5 py-0.5 text-xs font-semibold text-coral-800">Sample listings</span>
+        <span className="rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-semibold text-brand-700">Live</span>
       </div>
 
       <fieldset className="mt-4">
@@ -71,18 +77,14 @@ export function HeroMatcher({ demo }: { demo: boolean }) {
 
       <ol className="mt-5 space-y-2.5" aria-live="polite">
         {results.length === 0 && (
-          <li className="rounded-2xl bg-sand px-4 py-6 text-center text-sm text-muted">No sample listing fits yet. Pick a cause or a skill.</li>
+          <li className="rounded-2xl bg-sand px-4 py-6 text-center text-sm text-muted">Nothing fits yet. Pick a cause or a skill.</li>
         )}
-        {results.map((r, i) => (
-          <li key={r.opportunity.id} className="animate-rise rounded-2xl border border-line p-3.5" style={{ animationDelay: `${i * 60}ms` }}>
+        {results.map(({ p, r }, i) => (
+          <li key={p.id} className="animate-rise rounded-2xl border border-line p-3.5 transition-colors hover:border-brand-300" style={{ animationDelay: `${i * 60}ms` }}>
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-xs font-medium text-muted">{categoryShort(r.opportunity.category)} · {r.opportunity.mode === "remote" ? "Remote" : r.opportunity.city}</p>
-                {demo ? (
-                  <Link href={`/opportunities/${r.opportunity.slug}`} className="mt-0.5 block truncate font-semibold hover:text-brand-700">{r.opportunity.title}</Link>
-                ) : (
-                  <p className="mt-0.5 truncate font-semibold">{r.opportunity.title}</p>
-                )}
+                <p className="text-xs font-medium text-muted">{p.org} · {p.mode === "remote" ? "Online" : r.opportunity.city ?? "Across India"}</p>
+                <a href={p.apply} target="_blank" rel="noreferrer" className="mt-0.5 block font-semibold leading-snug hover:text-brand-700">{p.title}</a>
               </div>
               <Score value={r.score} />
             </div>
@@ -94,7 +96,7 @@ export function HeroMatcher({ demo }: { demo: boolean }) {
           </li>
         ))}
       </ol>
-      <p className="mt-3 text-xs text-muted">Fictional listings. Every match shows its reasons, so you can see why it was suggested.</p>
+      <p className="mt-3 text-xs text-muted">Established public programmes, linked to where you apply. Not affiliated with Volunteer Connect.</p>
     </section>
   );
 }

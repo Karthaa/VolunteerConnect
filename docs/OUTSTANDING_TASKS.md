@@ -1,8 +1,10 @@
 # Outstanding tasks
 
 ## Needs the founder (credentials or decisions)
-- [ ] Create the Supabase project and run the migrations (`docs/DEPLOYMENT.md` step 1)
-- [ ] Add `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SITE_URL` to Cloudflare build variables
+- [x] Create the Supabase project and run the migrations
+- [x] Build with `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SITE_URL` (set in `.env.production.local` on the build machine, not committed)
+- [ ] Custom email sender (Supabase built-in email is rate limited)
+- [ ] Re-check `src/content/programmes.ts` against each organisation's site every few months
 - [ ] Promote your account to admin
 - [ ] Choose a domain (optional)
 - [ ] Decide whether the repository stays public; remove personal details from `legacy/VolunteerConnect_Patent_Application.docx` if it does

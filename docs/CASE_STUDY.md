@@ -38,7 +38,8 @@ Next.js 16 + TypeScript + Tailwind on Cloudflare Workers (OpenNext); Supabase Po
 ## 7. Development progress (actual)
 - Schema and permission tests passing on PostgreSQL.
 - Production build passing; public site, three dashboards and auth complete.
-- Deployed in demo mode with labelled sample data until the production database is connected.
+- Live on Cloudflare Workers with a production Supabase backend: real accounts, organisation review and the full permission model.
+- While organisations onboard, the site lists established public programmes (Goonj, MAD, Bhumi and others) with links to apply on their own sites, clearly marked as not affiliated.
 - **No users, partners or impact figures yet.** The impact page reads live, verified counts only.
 
 ## 8. Challenges

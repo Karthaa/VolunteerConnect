@@ -6,6 +6,7 @@ import { FACTS } from "@/content/research";
 import { IconArrow, IconAward, IconBuilding, IconCheck, IconFlag, IconQr, IconSearch, IconShield, IconHeart } from "@/components/icons";
 import { HeroMatcher } from "@/components/home/HeroMatcher";
 import { CheckinJourney } from "@/components/home/CheckinJourney";
+import { ProgrammeGrid } from "@/components/ProgrammeCard";
 
 export default function HomePage() {
   const demo = isDemoMode();
@@ -51,7 +52,7 @@ export default function HomePage() {
             </ul>
           </div>
           <div className="min-w-0 animate-rise [animation-delay:120ms]">
-            <HeroMatcher demo={demo} />
+            <HeroMatcher />
           </div>
         </div>
       </section>
@@ -74,16 +75,18 @@ export default function HomePage() {
         </ul>
       </section>
 
-      {/* Live listings (only when real data exists; the matcher covers demo mode) */}
-      {!demo && (
-        <section className="container-page pb-16">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 className="display text-3xl sm:text-4xl">Open now</h2>
-            <Link href="/opportunities" className="btn-secondary btn-sm">See all <IconArrow className="h-4 w-4" /></Link>
+      {/* Real places to start */}
+      <section className="container-page pb-20">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="max-w-2xl">
+            <p className="eyebrow">Volunteer this week</p>
+            <h2 className="display mt-3 text-3xl sm:text-[2.5rem] sm:leading-[1.08]">Established programmes you can join today</h2>
           </div>
-          <FeaturedOpportunities initial={[]} />
-        </section>
-      )}
+          <Link href="/opportunities" className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700">Explore all <IconArrow className="h-4 w-4" /></Link>
+        </div>
+        <div className="mt-8"><ProgrammeGrid limit={6} /></div>
+        {!demo && <FeaturedOpportunities initial={[]} hideEmpty title="New on Volunteer Connect" />}
+      </section>
 
       {/* The check-in, as something to try */}
       <section className="bg-sand">

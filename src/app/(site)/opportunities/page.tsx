@@ -7,6 +7,7 @@ import { isDemoMode } from "@/lib/config";
 import { OpportunityCard, OpportunityGridSkeleton } from "@/components/OpportunityCard";
 import { DemoBadge, EmptyState, Pagination } from "@/components/ui";
 import { IconSearch } from "@/components/icons";
+import { ProgrammeGrid } from "@/components/ProgrammeCard";
 
 export const metadata: Metadata = {
   title: "Explore volunteering opportunities",
@@ -68,6 +69,13 @@ export default async function OpportunitiesPage({ searchParams }: { searchParams
         <Suspense key={JSON.stringify(f)} fallback={<OpportunityGridSkeleton />}>
           <Results f={f} />
         </Suspense>
+        {!f.q && !f.state && !f.mode && (
+          <section className="mt-16 border-t border-line pt-12">
+            <h2 className="display text-2xl sm:text-3xl">Established programmes you can join today</h2>
+            <p className="mt-2 max-w-2xl text-muted">While organisations join Volunteer Connect, these well-known programmes are a good place to start.</p>
+            <div className="mt-8"><ProgrammeGrid category={f.category || undefined} /></div>
+          </section>
+        )}
       </div>
     </>
   );
@@ -82,9 +90,15 @@ async function Results({ f }: { f: { q: string; category: string; state: string;
   };
   if (!items.length) {
     return (
-      <EmptyState title="No opportunities match these filters" action={<Link href="/opportunities" className="btn-secondary">Clear filters</Link>}>
-        Try a nearby state, switch to remote roles, or remove a filter. New opportunities are added as organisations are verified.
-      </EmptyState>
+      f.q || f.category || f.state || f.mode ? (
+        <EmptyState title="No listings on Volunteer Connect match yet" action={<Link href="/opportunities" className="btn-secondary">Clear filters</Link>}>
+          Try a nearby state, switch to remote roles, or remove a filter. New opportunities appear as organisations complete review.
+        </EmptyState>
+      ) : (
+        <EmptyState title="Organisations are joining now" action={<Link href="/signup?as=organisation" className="btn-primary">List your organisation</Link>}>
+          Listings on Volunteer Connect appear here once an organisation has been reviewed. Until then, try one of the established programmes below.
+        </EmptyState>
+      )
     );
   }
   return (
