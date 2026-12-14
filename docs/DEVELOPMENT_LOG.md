@@ -2,6 +2,12 @@
 
 Newest first. Records what was actually done and verified.
 
+## 2026-12-14: Live backend
+
+- Created the production Supabase project (Asia-Pacific) and applied both migrations through the SQL editor. Checked afterwards: 13 tables, all with row level security, 42 policies, logo bucket present; anonymous reads of opportunities and platform stats return 200, and the check-in secrets table returns nothing to the public key.
+- Auth site URL and redirect URLs set to the live workers.dev address.
+- Replaced the sample listings on public pages with researched, established programmes (`src/content/programmes.ts`), each linking to its own application page and marked as not affiliated. The home matcher now scores those programmes with the same function used for real recommendations.
+
 ## 2026-12-14: Brand and interface v2
 
 - Founder feedback on v1: looked like a generic template. Replaced the cream, serif and teal look with an ultramarine and coral system, Schibsted Grotesk headlines and a new logo (see `BRAND.md`).
