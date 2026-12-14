@@ -12,12 +12,12 @@ export const NAV = [
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line/80 bg-paper/90 backdrop-blur supports-[backdrop-filter]:bg-paper/75">
+    <header className="sticky top-0 z-40 border-b border-line bg-white/90 backdrop-blur-md supports-[backdrop-filter]:bg-white/80">
       <div className="container-page flex h-16 items-center gap-6">
         <Logo />
         <nav aria-label="Main" className="hidden flex-1 items-center gap-1 lg:flex">
           {NAV.map((n) => (
-            <Link key={n.href} href={n.href} className="rounded-full px-3 py-2 text-sm font-medium text-ink-soft hover:bg-sand hover:text-ink">
+            <Link key={n.href} href={n.href} className="rounded-full px-3 py-2 text-[15px] font-medium text-ink-soft transition-colors hover:bg-sand hover:text-ink">
               {n.label}
             </Link>
           ))}

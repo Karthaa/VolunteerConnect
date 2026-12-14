@@ -4,7 +4,7 @@ import { IconCheck, IconShield } from "./icons";
 
 export function DemoBadge({ className = "" }: { className?: string }) {
   return (
-    <span className={`inline-flex items-center rounded-full border border-marigold-400/60 bg-marigold-50 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-marigold-800 ${className}`}>
+    <span className={`inline-flex items-center rounded-full border border-coral-400/70 bg-coral-50 px-2 py-0.5 text-xs font-semibold text-coral-800 ${className}`}>
       Demo data
     </span>
   );
@@ -25,11 +25,11 @@ const STATUS_TONE: Record<string, string> = {
   resolved: "bg-verified-50 text-verified",
   pending: "bg-warn-50 text-warn",
   pending_review: "bg-warn-50 text-warn",
-  applied: "bg-peacock-50 text-peacock-700",
-  shortlisted: "bg-marigold-50 text-marigold-800",
-  checked_in: "bg-peacock-50 text-peacock-700",
+  applied: "bg-brand-50 text-brand-700",
+  shortlisted: "bg-coral-50 text-coral-800",
+  checked_in: "bg-brand-50 text-brand-700",
   open: "bg-warn-50 text-warn",
-  reviewing: "bg-marigold-50 text-marigold-800",
+  reviewing: "bg-coral-50 text-coral-800",
   draft: "bg-sand text-ink-soft",
   closed: "bg-sand text-ink-soft",
   withdrawn: "bg-sand text-ink-soft",
@@ -64,11 +64,14 @@ export function EmptyState({ title, children, action }: { title: string; childre
 
 export function PageIntro({ eyebrow, title, children, actions }: { eyebrow?: string; title: string; children?: ReactNode; actions?: ReactNode }) {
   return (
-    <header className="border-b border-line bg-[radial-gradient(ellipse_at_top_left,var(--color-peacock-50),transparent_60%)]">
-      <div className="container-page py-12 sm:py-16">
-        {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-        <h1 className="display mt-3 max-w-3xl text-4xl leading-[1.08] text-ink sm:text-5xl">{title}</h1>
-        {children && <div className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{children}</div>}
+    <header className="on-brand relative overflow-hidden bg-brand-600 text-white">
+      <svg aria-hidden viewBox="0 0 400 400" className="pointer-events-none absolute -right-24 -top-10 h-[130%] w-auto opacity-[0.14]">
+        <path d="M60 210 L160 310 L330 90" fill="none" stroke="#fff" strokeWidth="56" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      <div className="container-page relative py-14 sm:py-20">
+        {eyebrow && <p className="text-sm font-semibold text-brand-100">{eyebrow}</p>}
+        <h1 className="display mt-3 max-w-3xl text-4xl leading-[1.05] sm:text-[3.25rem]">{title}</h1>
+        {children && <div className="mt-5 max-w-2xl text-lg leading-relaxed text-white/85">{children}</div>}
         {actions && <div className="mt-6 flex flex-wrap gap-3">{actions}</div>}
       </div>
     </header>
@@ -77,8 +80,8 @@ export function PageIntro({ eyebrow, title, children, actions }: { eyebrow?: str
 
 export function Notice({ tone = "info", children }: { tone?: "info" | "warn" | "success" | "error"; children: ReactNode }) {
   const tones = {
-    info: "border-peacock-200 bg-peacock-50 text-peacock-900",
-    warn: "border-marigold-400/50 bg-marigold-50 text-marigold-800",
+    info: "border-brand-200 bg-brand-50 text-brand-900",
+    warn: "border-coral-400/50 bg-coral-50 text-coral-800",
     success: "border-verified/30 bg-verified-50 text-verified",
     error: "border-danger/30 bg-danger-50 text-danger",
   } as const;
@@ -101,7 +104,7 @@ export function Stat({ label, value, hint }: { label: string; value: ReactNode; 
   return (
     <div className="card p-5">
       <p className="text-sm text-muted">{label}</p>
-      <p className="display mt-1 text-3xl text-ink">{value}</p>
+      <p className="display mt-1 text-4xl text-ink">{value}</p>
       {hint && <p className="mt-1 text-xs text-muted">{hint}</p>}
     </div>
   );
@@ -110,7 +113,7 @@ export function Stat({ label, value, hint }: { label: string; value: ReactNode; 
 export function Avatar({ name, className = "h-10 w-10 text-sm" }: { name: string; className?: string }) {
   const letters = name.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]!.toUpperCase()).join("") || "?";
   return (
-    <span aria-hidden className={`inline-flex shrink-0 items-center justify-center rounded-full bg-peacock-100 font-semibold text-peacock-700 ${className}`}>
+    <span aria-hidden className={`inline-flex shrink-0 items-center justify-center rounded-full bg-brand-100 font-semibold text-brand-700 ${className}`}>
       {letters}
     </span>
   );

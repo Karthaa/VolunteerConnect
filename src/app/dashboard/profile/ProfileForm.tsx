@@ -27,15 +27,15 @@ export function ProfileForm({ profile, email, disabled }: { profile: Profile; em
           <p className="field-label">Causes you care about</p>
           <div className="grid gap-2">
             {CATEGORIES.map((c) => (
-              <label key={c.id} className="flex items-center gap-2 text-sm text-ink-soft"><input type="checkbox" name="causes" value={c.id} defaultChecked={profile.causes.includes(c.id)} className="accent-peacock-600" /> {c.label}</label>
+              <label key={c.id} className="flex items-center gap-2 text-sm text-ink-soft"><input type="checkbox" name="causes" value={c.id} defaultChecked={profile.causes.includes(c.id)} className="accent-brand-600" /> {c.label}</label>
             ))}
           </div>
         </div>
         <label className="block"><span className="field-label">Usually available</span>
           <select name="availability" defaultValue={profile.availability ?? ""} className="input"><option value="">Not set</option>{AVAILABILITY.map((a) => <option key={a.id} value={a.id}>{a.label}</option>)}</select>
         </label>
-        <label className="flex items-center gap-2 text-sm text-ink-soft"><input type="checkbox" name="remote_ok" defaultChecked={profile.remote_ok} className="accent-peacock-600" /> Show me remote opportunities</label>
-        <label className="flex items-start gap-2 text-sm text-ink-soft"><input type="checkbox" name="is_adult_confirmed" defaultChecked={profile.is_adult_confirmed} required className="mt-1 accent-peacock-600" /> I confirm I am 18 or older (required to apply)</label>
+        <label className="flex items-center gap-2 text-sm text-ink-soft"><input type="checkbox" name="remote_ok" defaultChecked={profile.remote_ok} className="accent-brand-600" /> Show me remote opportunities</label>
+        <label className="flex items-start gap-2 text-sm text-ink-soft"><input type="checkbox" name="is_adult_confirmed" defaultChecked={profile.is_adult_confirmed} required className="mt-1 accent-brand-600" /> I confirm I am 18 or older (required to apply)</label>
         <FormResult state={state} />
         <SubmitButton className="btn-primary w-full">Save profile</SubmitButton>
       </fieldset>

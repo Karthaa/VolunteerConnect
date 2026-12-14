@@ -2,6 +2,14 @@
 
 Newest first. Records what was actually done and verified.
 
+## 2026-12-14: Brand and interface v2
+
+- Founder feedback on v1: looked like a generic template. Replaced the cream, serif and teal look with an ultramarine and coral system, Schibsted Grotesk headlines and a new logo (see `BRAND.md`).
+- Home page rebuilt around two working demos: the matcher and the check-in journey.
+- Page intros are full-width brand bands; dashboards have a dark sidebar on a light canvas.
+- Removed template patterns: tracked-caps labels, numbered steps, gradient blobs.
+- Checked at 1440 px and 390 px in headless Chrome with no console errors.
+
 ## 2026-12-14: MVP build
 
 **Discovery**

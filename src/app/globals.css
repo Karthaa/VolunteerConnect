@@ -1,48 +1,53 @@
 @import "tailwindcss";
 
 /*
- * Volunteer Connect design tokens.
- * Peacock (primary) for trust and action, marigold (accent) for warmth and
- * human moments, used sparingly. Neutrals are warm so the product feels
- * humane rather than clinical. All text/background pairs meet WCAG AA.
+ * Volunteer Connect design tokens (v2).
+ * Ultramarine is the brand field: confident, calm, and unlike the teal and
+ * green of most nonprofit sites. Coral is a sharp accent for the human
+ * moments (a match, a check-in, a confirmed hour), used in fills, never as
+ * small text on white. White ground, near-black ink. Pairs meet WCAG AA.
  */
 @theme {
-  --color-ink: #0f1c2b;
-  --color-ink-soft: #2c3a4b;
-  --color-muted: #586374;
-  --color-paper: #faf8f4;
+  --color-ink: #0b0e1f;
+  --color-ink-soft: #2b3049;
+  --color-muted: #5d6380;
+  --color-paper: #ffffff;
   --color-surface: #ffffff;
-  --color-sand: #f2eee6;
-  --color-line: #e3ded4;
-  --color-line-strong: #cfc8bb;
+  --color-sand: #f4f5fa;
+  --color-line: #e5e7f0;
+  --color-line-strong: #cdd1df;
 
-  --color-peacock-50: #eef7f7;
-  --color-peacock-100: #d5ecec;
-  --color-peacock-200: #a9d6d7;
-  --color-peacock-500: #13838c;
-  --color-peacock-600: #0e6b74;
-  --color-peacock-700: #0b555c;
-  --color-peacock-900: #08343a;
+  --color-brand-50: #eef0ff;
+  --color-brand-100: #dfe3ff;
+  --color-brand-200: #bfc7ff;
+  --color-brand-300: #95a1ff;
+  --color-brand-500: #4152f5;
+  --color-brand-600: #2f3fe0;
+  --color-brand-700: #2433b8;
+  --color-brand-800: #1c2890;
+  --color-brand-900: #121a5c;
+  --color-brand-950: #0b1040;
 
-  --color-marigold-50: #fff7e9;
-  --color-marigold-100: #fdebc8;
-  --color-marigold-400: #f2a93b;
-  --color-marigold-600: #b86e09;
-  --color-marigold-800: #7a4706;
+  --color-coral-50: #fff2ed;
+  --color-coral-100: #ffdfd2;
+  --color-coral-300: #ff9c7d;
+  --color-coral-400: #ff6b45;
+  --color-coral-600: #d4441d;
+  --color-coral-800: #8a2a0f;
 
-  --color-verified: #1d7348;
-  --color-verified-50: #ebf6ef;
+  --color-verified: #127a4a;
+  --color-verified-50: #e8f6ee;
   --color-danger: #b42318;
   --color-danger-50: #fdeceb;
   --color-warn-50: #fff6e5;
   --color-warn: #8a5300;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-display: var(--font-display-face), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
-  --radius-card: 1.25rem;
-  --shadow-card: 0 1px 2px rgb(15 28 43 / 0.04), 0 8px 24px -12px rgb(15 28 43 / 0.12);
-  --shadow-lift: 0 2px 4px rgb(15 28 43 / 0.05), 0 18px 40px -18px rgb(15 28 43 / 0.25);
+  --radius-card: 1rem;
+  --shadow-card: 0 1px 2px rgb(11 14 31 / 0.04), 0 8px 24px -12px rgb(11 14 31 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(11 14 31 / 0.05), 0 18px 40px -18px rgb(11 14 31 / 0.25);
 
   --animate-rise: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   @keyframes rise {
@@ -58,30 +63,38 @@
 
 @layer base {
   html { -webkit-text-size-adjust: 100%; text-rendering: optimizeLegibility; }
-  body { @apply bg-paper text-ink antialiased; font-feature-settings: "cv11", "ss01"; }
+  body { @apply bg-paper text-ink antialiased; font-feature-settings: "cv11"; }
   h1, h2, h3 { text-wrap: balance; }
   p { text-wrap: pretty; }
-  ::selection { background: var(--color-marigold-100); }
-  :focus-visible { outline: 2px solid var(--color-peacock-600); outline-offset: 2px; border-radius: 6px; }
+  ::selection { background: var(--color-coral-100); }
+  :focus-visible { outline: 2px solid var(--color-brand-600); outline-offset: 2px; border-radius: 6px; }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
   }
 }
 
 @utility container-page { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
-@utility eyebrow { @apply text-xs font-semibold uppercase tracking-[0.14em] text-peacock-700; }
-@utility display { font-family: var(--font-display); font-optical-sizing: auto; letter-spacing: -0.02em; }
+@utility eyebrow { @apply text-sm font-semibold text-brand-700; }
+@utility display { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.025em; }
 @utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-[background-color,color,box-shadow,transform] duration-150 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60; }
-@utility btn-primary { @apply btn bg-peacock-600 text-white shadow-sm hover:bg-peacock-700; }
+@utility btn-primary { @apply btn bg-brand-600 text-white shadow-sm hover:bg-brand-700; }
 @utility btn-secondary { @apply btn border border-line-strong bg-surface text-ink hover:border-ink-soft; }
 @utility btn-ghost { @apply btn text-ink-soft hover:bg-sand; }
-@utility btn-accent { @apply btn bg-marigold-400 text-ink hover:bg-[#e89b25]; }
+@utility btn-accent { @apply btn bg-coral-400 text-ink hover:bg-coral-300; }
 @utility btn-danger { @apply btn border border-danger/30 bg-surface text-danger hover:bg-danger-50; }
 @utility btn-sm { @apply px-3.5 py-1.5 text-[13px]; }
 @utility card { @apply rounded-[var(--radius-card)] border border-line bg-surface shadow-[var(--shadow-card)]; }
 @utility chip { @apply inline-flex items-center gap-1 rounded-full border border-line bg-surface px-2.5 py-0.5 text-xs font-medium text-ink-soft; }
-@utility link { @apply font-medium text-peacock-700 underline decoration-peacock-200 underline-offset-4 hover:decoration-peacock-600; }
+@utility link { @apply font-medium text-brand-700 underline decoration-brand-200 underline-offset-4 hover:decoration-brand-600; }
 @utility field-label { @apply mb-1.5 block text-sm font-medium text-ink; }
 @utility field-hint { @apply mt-1 text-xs text-muted; }
-@utility input { @apply block w-full rounded-xl border border-line-strong bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/70 shadow-[inset_0_1px_1px_rgb(15_28_43/0.03)] transition focus:border-peacock-600 focus:outline-none focus:ring-4 focus:ring-peacock-100; }
-@utility skeleton { @apply rounded-lg bg-[linear-gradient(90deg,var(--color-sand)_0px,#ebe6dc_120px,var(--color-sand)_240px)] bg-[length:800px_100%] animate-shimmer; }
+@utility input { @apply block w-full rounded-xl border border-line-strong bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/70 shadow-[inset_0_1px_1px_rgb(15_28_43/0.03)] transition focus:border-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-100; }
+@utility skeleton { @apply rounded-lg bg-[linear-gradient(90deg,var(--color-sand)_0px,#e9ebf3_120px,var(--color-sand)_240px)] bg-[length:800px_100%] animate-shimmer; }
+
+/* Light-on-brand surfaces (page intros, bands). Unlayered so it wins over utilities. */
+.on-brand .btn-primary { background: #fff; color: var(--color-brand-700); }
+.on-brand .btn-primary:hover { background: var(--color-brand-50); }
+.on-brand .btn-secondary { background: transparent; color: #fff; border-color: rgb(255 255 255 / 0.5); }
+.on-brand .btn-secondary:hover { border-color: #fff; background: rgb(255 255 255 / 0.08); }
+.on-brand .link { color: #fff; text-decoration-color: rgb(255 255 255 / 0.5); }
+.on-brand .eyebrow { color: var(--color-brand-100); }

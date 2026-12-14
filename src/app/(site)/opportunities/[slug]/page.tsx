@@ -124,7 +124,7 @@ export default async function OpportunityPage({ params }: { params: Params }) {
                 <Detail icon={<IconUsers className="h-5 w-5" />} label="Volunteers">
                   {o.accepted} of {o.volunteers_needed} places filled
                   <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-sand">
-                    <span className="block h-full rounded-full bg-peacock-600" style={{ width: `${Math.min(100, (o.accepted / o.volunteers_needed) * 100)}%` }} />
+                    <span className="block h-full rounded-full bg-brand-600" style={{ width: `${Math.min(100, (o.accepted / o.volunteers_needed) * 100)}%` }} />
                   </span>
                 </Detail>
               )}
@@ -155,9 +155,9 @@ export default async function OpportunityPage({ params }: { params: Params }) {
 function Detail({ icon, label, children }: { icon: React.ReactNode; label: string; children: React.ReactNode }) {
   return (
     <div className="flex gap-3">
-      <span className="mt-0.5 text-peacock-700">{icon}</span>
+      <span className="mt-0.5 text-brand-700">{icon}</span>
       <div>
-        <dt className="text-xs font-semibold uppercase tracking-wide text-muted">{label}</dt>
+        <dt className="text-xs font-medium text-muted">{label}</dt>
         <dd className="mt-0.5 text-ink">{children}</dd>
       </div>
     </div>

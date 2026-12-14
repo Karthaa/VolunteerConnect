@@ -45,7 +45,7 @@ export default function MissionPage() {
           {ROADMAP.map((r) => (
             <section key={r.stage} className="card p-6">
               <div className="flex items-center justify-between"><h3 className="display text-xl text-ink">{r.stage}</h3><span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${r.status === "Built" ? "bg-verified-50 text-verified" : "bg-sand text-ink-soft"}`}>{r.status}</span></div>
-              <ul className="mt-4 space-y-2 text-sm text-ink-soft">{r.items.map((i) => <li key={i} className="flex gap-2"><span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-peacock-500" />{i}</li>)}</ul>
+              <ul className="mt-4 space-y-2 text-sm text-ink-soft">{r.items.map((i) => <li key={i} className="flex gap-2"><span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" />{i}</li>)}</ul>
             </section>
           ))}
         </div>

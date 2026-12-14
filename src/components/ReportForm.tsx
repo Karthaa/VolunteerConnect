@@ -27,7 +27,7 @@ export function ReportForm({ targetType, targetId, signedIn }: { targetType: "op
               <div className="grid gap-2 sm:grid-cols-2">
                 {REPORT_REASONS.map((r) => (
                   <label key={r.id} className="flex items-center gap-2 text-sm text-ink-soft">
-                    <input type="radio" name="reason" value={r.id} required className="accent-peacock-600" /> {r.label}
+                    <input type="radio" name="reason" value={r.id} required className="accent-brand-600" /> {r.label}
                   </label>
                 ))}
               </div>

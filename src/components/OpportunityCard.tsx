@@ -48,7 +48,7 @@ export function OpportunityCard({ o, reasons }: { o: Opportunity; reasons?: stri
         {o.hours_per_session && <div className="flex items-center gap-2"><IconClock className="h-4 w-4 text-muted" /><dt className="sr-only">Time</dt><dd>{o.hours_per_session} hours a session</dd></div>}
       </dl>
       {reasons && reasons.length > 0 && (
-        <ul className="mt-4 space-y-1 border-t border-line pt-3 text-xs text-peacock-700">
+        <ul className="mt-4 space-y-1 border-t border-line pt-3 text-xs text-brand-700">
           {reasons.map((r) => <li key={r}>• {r}</li>)}
         </ul>
       )}

@@ -26,7 +26,7 @@ export default async function History() {
       {records.length ? (
         <div className="card overflow-x-auto">
           <table className="w-full min-w-[640px] text-left text-sm">
-            <thead className="border-b border-line text-xs uppercase tracking-wide text-muted">
+            <thead className="border-b border-line text-xs font-medium text-muted">
               <tr><th className="px-5 py-3 font-semibold">Opportunity</th><th className="px-5 py-3 font-semibold">Date</th><th className="px-5 py-3 font-semibold">Hours</th><th className="px-5 py-3 font-semibold">Status</th><th className="px-5 py-3"><span className="sr-only">Certificate</span></th></tr>
             </thead>
             <tbody className="divide-y divide-line">

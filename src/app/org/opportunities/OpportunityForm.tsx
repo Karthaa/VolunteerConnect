@@ -45,7 +45,7 @@ export function OpportunityForm({ orgId, opp, verified, disabled }: { orgId: str
           <label className="block"><span className="field-label">Hours / session</span><input type="number" step="0.5" min="0.5" max="24" name="hours_per_session" defaultValue={opp?.hours_per_session ?? ""} className="input" /></label>
           <label className="block"><span className="field-label">Volunteers needed</span><input type="number" min="1" max="10000" name="volunteers_needed" defaultValue={opp?.volunteers_needed ?? ""} className="input" /></label>
         </div>
-        {!verified && <p className="rounded-xl bg-marigold-50 px-3 py-2 text-xs text-marigold-800">Your organisation is not verified yet, so publishing sends this to the review queue.</p>}
+        {!verified && <p className="rounded-xl bg-coral-50 px-3 py-2 text-xs text-coral-800">Your organisation is not verified yet, so publishing sends this to the review queue.</p>}
         <FormResult state={state} />
         <div className="flex flex-col gap-2">
           <SubmitButton name="intent" value="publish" className="btn-primary w-full" pendingLabel="Publishing…">{verified ? "Publish" : "Submit for review"}</SubmitButton>

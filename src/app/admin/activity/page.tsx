@@ -13,7 +13,7 @@ export default async function AdminActivity() {
       {log.length ? (
         <div className="card overflow-x-auto">
           <table className="w-full min-w-[640px] text-left text-sm">
-            <thead className="border-b border-line text-xs uppercase tracking-wide text-muted"><tr><th className="px-5 py-3">When</th><th className="px-5 py-3">Action</th><th className="px-5 py-3">Target</th><th className="px-5 py-3">Details</th></tr></thead>
+            <thead className="border-b border-line text-xs font-medium text-muted"><tr><th className="px-5 py-3">When</th><th className="px-5 py-3">Action</th><th className="px-5 py-3">Target</th><th className="px-5 py-3">Details</th></tr></thead>
             <tbody className="divide-y divide-line">
               {log.map((a) => (
                 <tr key={a.id}>

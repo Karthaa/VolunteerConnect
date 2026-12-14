@@ -24,7 +24,7 @@ export default async function OrgVolunteers() {
       {people.size ? (
         <div className="card overflow-x-auto">
           <table className="w-full min-w-[640px] text-left text-sm">
-            <thead className="border-b border-line text-xs uppercase tracking-wide text-muted"><tr><th className="px-5 py-3">Volunteer</th><th className="px-5 py-3">Accepted for</th><th className="px-5 py-3">Verified sessions</th><th className="px-5 py-3">Verified hours</th></tr></thead>
+            <thead className="border-b border-line text-xs font-medium text-muted"><tr><th className="px-5 py-3">Volunteer</th><th className="px-5 py-3">Accepted for</th><th className="px-5 py-3">Verified sessions</th><th className="px-5 py-3">Verified hours</th></tr></thead>
             <tbody className="divide-y divide-line">
               {[...people.entries()].map(([id, p]) => (
                 <tr key={id}>

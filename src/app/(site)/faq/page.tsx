@@ -29,7 +29,7 @@ export default function FaqPage() {
             <details key={f.q} className="group px-6 py-5">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-ink">
                 {f.q}
-                <span aria-hidden className="text-xl text-peacock-700 transition group-open:rotate-45">+</span>
+                <span aria-hidden className="text-xl text-brand-700 transition group-open:rotate-45">+</span>
               </summary>
               <p className="mt-3 leading-relaxed text-ink-soft">{f.a}</p>
             </details>

@@ -41,5 +41,5 @@ export default async function VerifyCode({ params }: { params: Promise<{ code: s
 }
 
 function Item({ label, children }: { label: string; children: React.ReactNode }) {
-  return <div><dt className="text-xs font-semibold uppercase tracking-wide text-muted">{label}</dt><dd className="mt-1 text-ink">{children}</dd></div>;
+  return <div><dt className="text-xs font-medium text-muted">{label}</dt><dd className="mt-1 text-ink">{children}</dd></div>;
 }

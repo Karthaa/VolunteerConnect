@@ -41,7 +41,7 @@ export default async function OrgRecords() {
             {done.length ? (
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[560px] text-left text-sm">
-                  <thead className="text-xs uppercase tracking-wide text-muted"><tr><th className="py-2">Volunteer</th><th className="py-2">Opportunity</th><th className="py-2">Date</th><th className="py-2">Hours</th><th className="py-2">Status</th></tr></thead>
+                  <thead className="text-xs font-medium text-muted"><tr><th className="py-2">Volunteer</th><th className="py-2">Opportunity</th><th className="py-2">Date</th><th className="py-2">Hours</th><th className="py-2">Status</th></tr></thead>
                   <tbody className="divide-y divide-line">
                     {done.map((r) => (
                       <tr key={r.id}><td className="py-2.5 font-medium text-ink">{r.volunteer?.full_name}</td><td className="py-2.5 text-ink-soft">{r.opportunity?.title}</td><td className="py-2.5 text-ink-soft">{formatDate(r.checked_in_at)}</td><td className="py-2.5 text-ink-soft">{formatHours(r.hours)}</td><td className="py-2.5"><StatusPill status={r.status} /></td></tr>

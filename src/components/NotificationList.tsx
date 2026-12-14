@@ -13,7 +13,7 @@ export function NotificationList({ items, disabled }: { items: Notification[]; d
         <ul className="card divide-y divide-line">
           {items.map((n) => (
             <li key={n.id} className="flex gap-3 px-5 py-4">
-              <span aria-hidden className={`mt-2 h-2 w-2 shrink-0 rounded-full ${n.read_at ? "bg-transparent" : "bg-marigold-400"}`} />
+              <span aria-hidden className={`mt-2 h-2 w-2 shrink-0 rounded-full ${n.read_at ? "bg-transparent" : "bg-coral-400"}`} />
               <div className="min-w-0">
                 <p className={`text-sm ${n.read_at ? "text-ink-soft" : "font-semibold text-ink"}`}>{n.link ? <Link href={n.link} className="hover:underline">{n.title}</Link> : n.title}</p>
                 {n.body && <p className="mt-0.5 text-sm text-muted">{n.body}</p>}

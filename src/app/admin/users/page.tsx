@@ -16,7 +16,7 @@ export default async function AdminUsers({ searchParams }: { searchParams: Promi
       {users.length ? (
         <div className="card overflow-x-auto">
           <table className="w-full min-w-[720px] text-left text-sm">
-            <thead className="border-b border-line text-xs uppercase tracking-wide text-muted"><tr><th className="px-5 py-3">Name</th><th className="px-5 py-3">Joined</th><th className="px-5 py-3">Account type</th><th className="px-5 py-3">Access</th></tr></thead>
+            <thead className="border-b border-line text-xs font-medium text-muted"><tr><th className="px-5 py-3">Name</th><th className="px-5 py-3">Joined</th><th className="px-5 py-3">Account type</th><th className="px-5 py-3">Access</th></tr></thead>
             <tbody className="divide-y divide-line">
               {users.map((u) => (
                 <tr key={u.id}>

@@ -36,7 +36,7 @@ export function LiveCode({ sessionId, siteUrl, demo }: { sessionId: string; site
       <div className="mx-auto aspect-square w-full max-w-[300px] rounded-2xl border border-line bg-white p-3" role="img" aria-label="QR code for check-in" dangerouslySetInnerHTML={{ __html: svg }} />
       <p className="display mt-6 font-mono text-5xl tracking-[0.3em] text-ink" aria-live="polite">{code ?? "······"}</p>
       <div className="mx-auto mt-4 h-1.5 max-w-[300px] overflow-hidden rounded-full bg-sand" aria-hidden>
-        <div className="h-full rounded-full bg-peacock-600 transition-[width] duration-1000 ease-linear" style={{ width: `${(left / 60) * 100}%` }} />
+        <div className="h-full rounded-full bg-brand-600 transition-[width] duration-1000 ease-linear" style={{ width: `${(left / 60) * 100}%` }} />
       </div>
       <p className="mt-2 text-xs text-muted">New code in {left}s{demo ? " · demo code, not valid" : ""}</p>
     </div>

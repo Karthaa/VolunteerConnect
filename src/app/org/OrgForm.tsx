@@ -30,7 +30,7 @@ export function OrgForm({ org, disabled }: { org?: Organisation; disabled?: bool
         <legend className="sr-only">Causes and verification</legend>
         <div>
           <p className="field-label">Causes</p>
-          <div className="grid gap-2">{CATEGORIES.map((c) => <label key={c.id} className="flex items-center gap-2 text-sm text-ink-soft"><input type="checkbox" name="causes" value={c.id} defaultChecked={org?.causes.includes(c.id)} className="accent-peacock-600" /> {c.label}</label>)}</div>
+          <div className="grid gap-2">{CATEGORIES.map((c) => <label key={c.id} className="flex items-center gap-2 text-sm text-ink-soft"><input type="checkbox" name="causes" value={c.id} defaultChecked={org?.causes.includes(c.id)} className="accent-brand-600" /> {c.label}</label>)}</div>
         </div>
         <label className="block"><span className="field-label">Registration reference <span className="font-normal text-muted">(optional)</span></span><input name="registration_reference" defaultValue={org?.registration_reference ?? ""} maxLength={120} className="input" placeholder="e.g. NGO Darpan ID, trust or society number" /><span className="field-hint">Seen only by administrators, to speed up review.</span></label>
         <FormResult state={state} />

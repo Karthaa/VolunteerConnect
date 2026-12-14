@@ -7,7 +7,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
     <>
       <DemoBanner />
       <SiteHeader />
-      <main id="main">{children}</main>
+      <main id="main" className="pb-24 has-[[data-flush]]:pb-0">{children}</main>
       <SiteFooter />
     </>
   );

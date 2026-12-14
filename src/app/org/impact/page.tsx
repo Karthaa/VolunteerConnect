@@ -29,7 +29,7 @@ export default async function OrgImpact() {
             {rows.map((r) => (
               <li key={r.id}>
                 <div className="flex justify-between gap-3 text-sm"><span className="font-medium text-ink">{r.title}</span><span className="text-muted">{formatHours(r.hours)} · {r.people} {r.people === 1 ? "person" : "people"}</span></div>
-                <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-sand" role="presentation"><div className="h-full rounded-full bg-peacock-600" style={{ width: `${(r.hours / max) * 100}%` }} /></div>
+                <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-sand" role="presentation"><div className="h-full rounded-full bg-brand-600" style={{ width: `${(r.hours / max) * 100}%` }} /></div>
               </li>
             ))}
           </ul>

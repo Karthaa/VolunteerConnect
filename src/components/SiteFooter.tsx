@@ -10,12 +10,12 @@ const COLS = [
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 border-t border-line bg-ink text-white/80">
+    <footer className="bg-brand-950 text-white/80">
       <div className="container-page grid gap-10 py-14 md:grid-cols-[1.3fr_repeat(3,1fr)]">
         <div>
           <div className="flex items-center gap-2.5">
-            <LogoMark />
-            <span className="text-lg font-semibold text-white">Volunteer Connect</span>
+            <LogoMark tone="white" />
+            <span className="font-display text-lg font-bold tracking-tight text-white">Volunteer Connect</span>
           </div>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/65">
             An early-stage initiative, founded by {FOUNDER}, to make volunteering in India easier to find, better organised and verifiable.

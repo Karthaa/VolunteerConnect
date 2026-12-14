@@ -44,7 +44,7 @@ function Steps({ title, steps, cta }: { title: string; steps: readonly (readonly
         {steps.map(([Icon, t, d], i) => (
           <li key={t} className="relative flex gap-5 pb-8 last:pb-0">
             {i < steps.length - 1 && <span aria-hidden className="absolute left-5 top-11 h-[calc(100%-2.75rem)] w-px bg-line-strong" />}
-            <span className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-peacock-700"><Icon className="h-5 w-5" /></span>
+            <span className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-brand-700"><Icon className="h-5 w-5" /></span>
             <div>
               <h3 className="font-semibold text-ink">{t}</h3>
               <p className="mt-1 text-sm leading-relaxed text-muted">{d}</p>

@@ -26,7 +26,7 @@ export default async function OrganisationPage({ params }: { params: Params }) {
     <>
       <header className="border-b border-line bg-surface">
         <div className="container-page flex flex-col gap-6 py-12 sm:flex-row sm:items-center">
-          <span aria-hidden className="display flex h-20 w-20 shrink-0 items-center justify-center rounded-3xl bg-sand text-4xl text-peacock-700">{org.name.charAt(0)}</span>
+          <span aria-hidden className="display flex h-20 w-20 shrink-0 items-center justify-center rounded-3xl bg-sand text-4xl text-brand-700">{org.name.charAt(0)}</span>
           <div>
             <div className="flex flex-wrap items-center gap-2">
               {org.verification_status === "verified" && <VerifiedBadge />}
@@ -51,10 +51,10 @@ export default async function OrganisationPage({ params }: { params: Params }) {
         <aside className="space-y-4">
           <div className="card p-6 text-sm">
             <dl className="space-y-3">
-              {org.causes.length > 0 && <div><dt className="text-xs font-semibold uppercase tracking-wide text-muted">Causes</dt><dd className="mt-1 flex flex-wrap gap-1.5">{org.causes.map((c) => <span key={c} className="chip">{categoryLabel(c)}</span>)}</dd></div>}
-              {org.founded_year && <div><dt className="text-xs font-semibold uppercase tracking-wide text-muted">Founded</dt><dd className="mt-1">{org.founded_year}</dd></div>}
-              {org.verified_at && <div><dt className="text-xs font-semibold uppercase tracking-wide text-muted">Verified on Volunteer Connect</dt><dd className="mt-1">{formatDate(org.verified_at)}</dd></div>}
-              {org.website && <div><dt className="text-xs font-semibold uppercase tracking-wide text-muted">Website</dt><dd className="mt-1"><a href={org.website} className="link break-all" rel="noopener noreferrer nofollow" target="_blank">{org.website.replace(/^https?:\/\//, "")}</a></dd></div>}
+              {org.causes.length > 0 && <div><dt className="text-xs font-medium text-muted">Causes</dt><dd className="mt-1 flex flex-wrap gap-1.5">{org.causes.map((c) => <span key={c} className="chip">{categoryLabel(c)}</span>)}</dd></div>}
+              {org.founded_year && <div><dt className="text-xs font-medium text-muted">Founded</dt><dd className="mt-1">{org.founded_year}</dd></div>}
+              {org.verified_at && <div><dt className="text-xs font-medium text-muted">Verified on Volunteer Connect</dt><dd className="mt-1">{formatDate(org.verified_at)}</dd></div>}
+              {org.website && <div><dt className="text-xs font-medium text-muted">Website</dt><dd className="mt-1"><a href={org.website} className="link break-all" rel="noopener noreferrer nofollow" target="_blank">{org.website.replace(/^https?:\/\//, "")}</a></dd></div>}
             </dl>
             <p className="mt-5 border-t border-line pt-4 text-xs text-muted">Verification means our team reviewed this organisation’s details. <Link href="/trust" className="link">What we check</Link></p>
           </div>

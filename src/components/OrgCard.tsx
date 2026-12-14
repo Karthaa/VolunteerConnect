@@ -8,7 +8,7 @@ export function OrgCard({ org }: { org: Organisation }) {
   return (
     <article className="card relative flex h-full flex-col p-6 transition-shadow hover:shadow-[var(--shadow-lift)]">
       <div className="flex items-start gap-4">
-        <span aria-hidden className="display flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-sand text-xl text-peacock-700">
+        <span aria-hidden className="display flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-sand text-xl text-brand-700">
           {org.name.charAt(0)}
         </span>
         <div className="min-w-0">

@@ -24,7 +24,7 @@ export default async function OrgOpportunities({ searchParams }: { searchParams:
       {opps.length ? (
         <div className="card overflow-x-auto">
           <table className="w-full min-w-[720px] text-left text-sm">
-            <thead className="border-b border-line text-xs uppercase tracking-wide text-muted"><tr><th className="px-5 py-3">Title</th><th className="px-5 py-3">When</th><th className="px-5 py-3">Status</th><th className="px-5 py-3 text-right">Actions</th></tr></thead>
+            <thead className="border-b border-line text-xs font-medium text-muted"><tr><th className="px-5 py-3">Title</th><th className="px-5 py-3">When</th><th className="px-5 py-3">Status</th><th className="px-5 py-3 text-right">Actions</th></tr></thead>
             <tbody className="divide-y divide-line">
               {opps.map((o) => (
                 <tr key={o.id}>
