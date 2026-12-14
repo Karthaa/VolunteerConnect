@@ -1,17 +1,14 @@
 import Link from "next/link";
 import { CATEGORIES, INDIAN_STATES } from "@/lib/constants";
-import { featuredOpportunities } from "@/lib/data/public";
+import { demoOpportunities } from "@/lib/demo-data";
+import { FeaturedOpportunities } from "@/components/FeaturedOpportunities";
 import { isDemoMode, FOUNDER } from "@/lib/config";
 import { FACTS } from "@/content/research";
-import { OpportunityCard } from "@/components/OpportunityCard";
-import { DemoBadge, EmptyState } from "@/components/ui";
+import { DemoBadge } from "@/components/ui";
 import { IconArrow, IconAward, IconBuilding, IconCheck, IconFlag, IconQr, IconSearch, IconShield, IconUsers, IconHeart } from "@/components/icons";
 import { HeroPreview } from "@/components/HeroPreview";
 
-export const revalidate = 300;
-
-export default async function HomePage() {
-  const featured = await featuredOpportunities(6).catch(() => []);
+export default function HomePage() {
   const demo = isDemoMode();
 
   return (
@@ -108,17 +105,7 @@ export default async function HomePage() {
           </div>
           <Link href="/opportunities" className="btn-secondary btn-sm">See all <IconArrow className="h-4 w-4" /></Link>
         </div>
-        {featured.length ? (
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {featured.map((o) => <OpportunityCard key={o.id} o={o} />)}
-          </div>
-        ) : (
-          <div className="mt-8">
-            <EmptyState title="We are onboarding our first organisations" action={<Link href="/signup?as=organisation" className="btn-primary">List your organisation</Link>}>
-              Volunteer Connect is new. Verified opportunities will appear here as organisations complete review. Nothing is shown until it is real.
-            </EmptyState>
-          </div>
-        )}
+        <FeaturedOpportunities initial={demo ? demoOpportunities.slice(0, 6) : []} />
       </section>
 
       {/* 5. How it works */}
