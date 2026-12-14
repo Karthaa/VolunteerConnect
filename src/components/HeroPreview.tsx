@@ -20,7 +20,7 @@ export function HeroPreview() {
           <span className="btn-secondary btn-sm pointer-events-none">Save</span>
         </div>
       </div>
-      <div className="card relative z-20 -mt-6 ml-10 rotate-[2deg] p-5 sm:ml-16">
+      <div className="card relative z-20 mt-3 ml-10 sm:-mt-6 rotate-[2deg] p-5 sm:ml-16">
         <div className="flex items-center justify-between">
           <p className="text-sm font-semibold text-ink">Participation record</p>
           <span className="inline-flex items-center gap-1 rounded-full bg-verified-50 px-2.5 py-0.5 text-xs font-semibold text-verified"><IconCheck className="h-3.5 w-3.5" /> Verified</span>
