@@ -12,3 +12,8 @@ export const isDemoMode = () => !SUPABASE_URL || !SUPABASE_ANON_KEY;
 
 export const DEMO_WRITE_MESSAGE =
   "This is a demonstration build. Changes are not saved. Connect a Supabase project to enable accounts and data.";
+
+export const FOUNDER_LINKS = {
+  linkedin: "https://www.linkedin.com/in/sreehariskartha/",
+  github: "https://github.com/Karthaa",
+} as const;

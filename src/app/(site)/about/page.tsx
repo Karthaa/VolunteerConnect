@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FOUNDER } from "@/lib/config";
+import { FOUNDER, FOUNDER_LINKS } from "@/lib/config";
 import { PageIntro } from "@/components/ui";
 import { Prose } from "@/components/Prose";
 
@@ -36,9 +36,15 @@ export default function AboutPage() {
         </Prose>
         <aside className="space-y-4">
           <div className="card p-6">
-            <p className="eyebrow">Founder</p>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/founder.jpg" alt={`Portrait of ${FOUNDER}`} width={48} height={48} className="h-12 w-12 rounded-full object-cover" />
+            <p className="eyebrow mt-5">Founder</p>
             <p className="display mt-2 text-2xl text-ink">{FOUNDER}</p>
             <p className="mt-1 text-sm text-muted">Founder, product and engineering · Kerala, India</p>
+            <div className="mt-3 flex flex-wrap gap-4">
+              <a href={FOUNDER_LINKS.linkedin} target="_blank" rel="noopener noreferrer" className="link text-sm">LinkedIn</a>
+              <a href={FOUNDER_LINKS.github} target="_blank" rel="noopener noreferrer" className="link text-sm">GitHub</a>
+            </div>
           </div>
           <div className="card p-6 text-sm">
             <p className="font-semibold text-ink">Read more</p>
