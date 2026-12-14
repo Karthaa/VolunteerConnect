@@ -1,6 +1,6 @@
 # Market and competitor research
 
-Volunteer Connect · prepared December 2026 · founder: Sreehari S. Kartha
+Volunteer Connect · prepared December 2026 · founder: Sreehari S Kartha
 
 This document separates **researched facts** (with a source) from **hypotheses** (our reasoning, to be tested). Figures are quoted as their sources state them, including caveats. Nothing here describes Volunteer Connect's own traction, because there is none yet to report.
 

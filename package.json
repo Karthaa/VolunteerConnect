@@ -2,7 +2,7 @@
   "name": "volunteer-connect",
   "version": "0.1.0",
   "private": true,
-  "description": "Volunteer Connect: an early-stage platform connecting volunteers with organisations across India. Founded by Sreehari S. Kartha.",
+  "description": "Volunteer Connect: an early-stage platform connecting volunteers with organisations across India. Founded by Sreehari S Kartha.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
