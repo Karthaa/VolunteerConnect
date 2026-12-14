@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CATEGORIES, INDIAN_STATES } from "@/lib/constants";
 import { FeaturedOpportunities } from "@/components/FeaturedOpportunities";
-import { isDemoMode, FOUNDER } from "@/lib/config";
+import { isDemoMode, FOUNDER, FOUNDER_LINKS } from "@/lib/config";
 import { FACTS } from "@/content/research";
 import { IconArrow, IconAward, IconBuilding, IconCheck, IconFlag, IconQr, IconSearch, IconShield, IconHeart } from "@/components/icons";
 import { HeroMatcher } from "@/components/home/HeroMatcher";
@@ -186,8 +186,16 @@ export default function HomePage() {
             <blockquote className="display max-w-3xl text-2xl font-semibold leading-snug sm:text-[2rem]">
               &ldquo;Meaningful change becomes possible when people who want to help can find the communities and organisations that need them.&rdquo;
             </blockquote>
-            <figcaption className="mt-6 text-sm text-brand-200">
-              <span className="font-semibold text-white">{FOUNDER}</span>, founder. First pitched at a college Pitchathon, now a working MVP looking for its first partner organisations.
+            <figcaption className="mt-6 flex items-center gap-4 text-sm text-brand-200">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/founder.jpg" alt={`Portrait of ${FOUNDER}`} width={44} height={44} className="h-11 w-11 shrink-0 rounded-full object-cover" />
+              <span>
+                <span className="font-semibold text-white">{FOUNDER}</span>, founder. First pitched at a college Pitchathon, now a working MVP looking for its first partner organisations.
+                <span className="mt-2 flex gap-4">
+                  <a href={FOUNDER_LINKS.linkedin} target="_blank" rel="noopener noreferrer" className="font-semibold text-white underline-offset-4 hover:underline">LinkedIn</a>
+                  <a href={FOUNDER_LINKS.github} target="_blank" rel="noopener noreferrer" className="font-semibold text-white underline-offset-4 hover:underline">GitHub</a>
+                </span>
+              </span>
             </figcaption>
           </div>
           <div className="flex flex-wrap gap-3">
