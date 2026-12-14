@@ -1,6 +1,6 @@
 # R&D notes and patentability review
 
-Volunteer Connect · December 2026 · prepared for Sreehari S. Kartha
+Volunteer Connect · December 2026 · prepared for Sreehari S Kartha
 
 > **This is not legal advice.** It is a technical and research review to help you brief a registered Indian patent agent. Please speak to one before relying on any conclusion here.
 

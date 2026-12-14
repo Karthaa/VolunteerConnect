@@ -1,5 +1,5 @@
 export const SITE_NAME = "Volunteer Connect";
-export const FOUNDER = "Sreehari S. Kartha";
+export const FOUNDER = "Sreehari S Kartha";
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
 export const SITE_DESCRIPTION =
   "Volunteer Connect is an early-stage platform that helps people across India find volunteering opportunities with organisations that have been checked, and keep a verified record of their contribution.";

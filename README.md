@@ -2,7 +2,7 @@
 
 **Give your time where it counts, and keep proof that it did.**
 
-Volunteer Connect is an early-stage platform, founded by **Sreehari S. Kartha**, that connects people who want to help with reviewed community organisations in India. Every listing comes from an organisation that has been reviewed, attendance is recorded with rotating check-in codes, and hours only count once the host confirms them. Certificates can be checked by anyone.
+Volunteer Connect is an early-stage platform, founded by **Sreehari S Kartha**, that connects people who want to help with reviewed community organisations in India. Every listing comes from an organisation that has been reviewed, attendance is recorded with rotating check-in codes, and hours only count once the host confirms them. Certificates can be checked by anyone.
 
 > Status: MVP live with a real backend (Supabase Auth and PostgreSQL with row level security), hosted on Cloudflare Workers. Not yet launched with partner organisations, so there are no user or impact figures yet. While organisations join, the site points volunteers to established public programmes, each clearly marked as run by its own organisation.
 
@@ -59,4 +59,4 @@ For live mode, copy `.env.example` to `.env.local`, add your Supabase URL and an
 
 ## Author
 
-Built by **Sreehari S. Kartha**, founder of Volunteer Connect.
+Built by **Sreehari S Kartha**, founder of Volunteer Connect.

@@ -1,8 +1,8 @@
 # Case study: Volunteer Connect
 
-**Founder:** Sreehari S. Kartha · **Role:** founder, product, design and engineering · **Stage:** early-stage, MVP built · **Location:** Kerala, India
+**Founder:** Sreehari S Kartha · **Role:** founder, product, design and engineering · **Stage:** early-stage, MVP built · **Location:** Kerala, India
 
-> Volunteer Connect is an early-stage initiative founded by Sreehari S. Kartha, built around a simple belief: meaningful change becomes possible when people who want to help can connect with the communities and organisations that need them.
+> Volunteer Connect is an early-stage initiative founded by Sreehari S Kartha, built around a simple belief: meaningful change becomes possible when people who want to help can connect with the communities and organisations that need them.
 
 ## 1. The original problem
 People who want to volunteer struggle to find organised opportunities that fit their time and skills. Organisations, especially small ones, struggle to find reliable volunteers and to coordinate them, and volunteering rarely leaves a credible record. Published research supports parts of this picture: a 2025 UN Volunteers survey found most volunteering in India is informal, and a GivingTuesday India survey of nonprofits found about a quarter had no dedicated volunteer management team, with lack of awareness of opportunities among the main recruitment barriers. (Sources in `research/01-market-and-competitors.md`.)
