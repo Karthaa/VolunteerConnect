@@ -210,6 +210,7 @@ The site runs on Cloudflare Workers through OpenNext. `NEXT_PUBLIC_*` variables 
       <b>Sreehari S Kartha</b><br />
       Founder, product and engineering · Kerala, India<br />
       B.Tech Computer Science (AI and ML)<br /><br />
+      <a href="https://sreehariskartha.vercel.app"><img src="https://img.shields.io/badge/Portfolio-sreehariskartha.vercel.app-10291D" alt="Portfolio" /></a>
       <a href="https://www.linkedin.com/in/sreehariskartha/"><img src="https://img.shields.io/badge/LinkedIn-sreehariskartha-0a66c2?logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
       <a href="https://github.com/Karthaa"><img src="https://img.shields.io/badge/GitHub-Karthaa-181717?logo=github&logoColor=white" alt="GitHub" /></a>
     </td>
